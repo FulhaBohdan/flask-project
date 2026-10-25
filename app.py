@@ -16,6 +16,7 @@ def close_db(error):
     db = g.pop('db', None)
     if db is not None:
         db.close()
+# Конфігурація ключа
 def init_db():
     with app.app_context():
         db = get_db()
