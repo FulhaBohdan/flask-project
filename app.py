@@ -1,7 +1,7 @@
 import sqlite3
 import os
 from flask import Flask, render_template, request, redirect, url_for, g, session
-app = Flask(name)
+app = Flask(__name__)
 app.secret_key = 'super-secret-key-for-pet-project'
 app.config['DATABASE'] = 'app.db'
 # Функція підключення до БД
@@ -32,3 +32,7 @@ def register():
 @app.route('/login')
 def login():
     return render_template('login.html')
+
+if __name__ == '__main__':
+    init_db()
+    app.run(debug=True)
