@@ -47,9 +47,7 @@ def register():
             return f"Ім’я користувача {username} вже зайняте."
         return redirect(url_for('login'))
     return render_template('register.html')
-@app.route('/register')
-def register():
-    return render_template('register.html')
+
 @app.route('/login', methods=('GET', 'POST'))
 def login():
     if request.method == 'POST':
